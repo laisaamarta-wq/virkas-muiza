@@ -160,7 +160,7 @@ p{margin:0}
 .trio .t1{grid-row:span 2;aspect-ratio:auto;height:100%;min-height:520px}
 .trio .t3{margin-top:0}
 .cap{font-size:13px;color:var(--mute);margin-top:10px;display:flex;justify-content:space-between;gap:10px}
-@media(max-width:900px){.intro .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.trio .t1{min-height:0;aspect-ratio:3/4.4}}
+@media(max-width:900px){.intro .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.trio{gap:10px}.trio .ph{aspect-ratio:1/1}.trio .t1{grid-column:1/-1;grid-row:auto;min-height:0;height:auto;aspect-ratio:4/3}.trio .t1 img{object-position:50% 38%}}
 </style>
 <section class="band intro" aria-labelledby="intro-h">
  <div class="wrap grid">
@@ -815,7 +815,7 @@ const hsTick=()=>{if(!hsDist){const m=track.scrollWidth-track.clientWidth;const 
 track.addEventListener('scroll',hsTick,{passive:true});
 /* ---------- parallax ---------- */
 const pars=[...document.querySelectorAll('[data-par]')].map(el=>({el,img:el.querySelector('img'),k:+el.dataset.par}));
-const parTick=()=>{if(innerWidth<700)return;const H=innerHeight;pars.forEach(o=>{const r=o.el.getBoundingClientRect();if(r.bottom<-100||r.top>H+100)return;const d=(r.top+r.height/2-H/2);o.img.style.transform=`translate3d(0,${(-d*o.k).toFixed(1)}px,0) scale(${1+o.k*1.2})`})};
+let parOff=false;const parTick=()=>{if(innerWidth<900){if(!parOff){pars.forEach(o=>o.img.style.transform='');parOff=true}return}parOff=false;const H=innerHeight;pars.forEach(o=>{const r=o.el.getBoundingClientRect();if(r.bottom<-100||r.top>H+100)return;const sc=1+o.k*1.5,max=r.height*(sc-1)/2-1,d=(r.top+r.height/2-H/2),y=Math.max(-max,Math.min(max,-d*o.k));o.img.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${sc})`})};
 let ft=0;const frame=()=>{ft=0;hsTick();parTick()};addEventListener('scroll',()=>{if(!ft)ft=requestAnimationFrame(frame)},{passive:true});
 addEventListener('resize',()=>{sizeHs();frame()});addEventListener('load',()=>{sizeHs();frame()});sizeHs();frame();
 /* ---------- cursor ---------- */
